@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Magaji Hadassah Yahaya | Software Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --bg:      #0d0f14;
+      --surface: #151820;
+      --card:    #1a1e2a;
+      --accent:  #00e5a0;
+      --accent2: #7b61ff;
+      --text:    #e8eaf0;
+      --muted:   #7a7f94;
+      --border:  #252a38;
+    }
+
+    html { scroll-behavior:smooth; }
+
+    body {
+      font-family:'DM Sans', sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.75;
+      overflow-x:hidden;
+    }
+
+    body::before {
+      content:'';
+      position:fixed; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events:none; z-index:0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:1.2rem 6vw;
+      background:rgba(13,15,20,0.88);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+    }
+
+    .logo {
+      font-family:'Syne', sans-serif;
+      font-weight:800; font-size:1.3rem;
+      color:var(--accent);
+    }
+
+    nav ul { list-style:none; display:flex; gap:2rem; }
+    nav a { text-decoration:none; color:var(--muted); font-size:0.9rem; font-weight:500; transition:color 0.2s; }
+    nav a:hover { color:var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      padding:7rem 6vw 4rem;
+      gap:3rem;
+      position:relative; overflow:hidden;
+    }
+
+    .glow {
+      position:absolute;
+      border-radius:50%;
+      pointer-events:none;
+    }
+
+    .glow1 { width:600px; height:600px; background:radial-gradient(circle, rgba(0,229,160,0.08) 0%, transparent 70%); top:5%; left:-15%; }
+    .glow2 { width:400px; height:400px; background:radial-gradient(circle, rgba(123,97,255,0.08) 0%, transparent 70%); bottom:10%; right:0; }
+
+    .hero-left { position:relative; z-index:1; }
+
+    .badge {
+      display:inline-block;
+      background:rgba(0,229,160,0.1);
+      border:1px solid rgba(0,229,160,0.3);
+      color:var(--accent);
+      font-size:0.78rem; font-weight:500;
+      padding:0.3rem 0.9rem;
+      border-radius:20px;
+      margin-bottom:1.5rem;
+      letter-spacing:0.5px;
+    }
+
+    h1 {
+      font-family:'Syne', sans-serif;
+      font-size:clamp(2.3rem, 4.5vw, 3.8rem);
+      font-weight:800;
+      line-height:1.1;
+      letter-spacing:-1px;
+      margin-bottom:0.5rem;
+    }
+
+    h1 span { color:var(--accent); }
+
+    .hero-role {
+      font-size:1rem; font-weight:500;
+      color:var(--accent2);
+      margin-bottom:1.2rem;
+      letter-spacing:0.3px;
+    }
+
+    .hero-desc { color:var(--muted); max-width:480px; margin-bottom:2rem; font-size:0.98rem; }
+
+    .btn-row { display:flex; gap:1rem; flex-wrap:wrap; }
+
+    .btn {
+      display:inline-block;
+      padding:0.78rem 1.7rem;
+      border-radius:8px;
+      font-weight:500; font-size:0.92rem;
+      text-decoration:none;
+      border:none; cursor:pointer;
+      transition:all 0.2s;
+    }
+
+    .btn-primary { background:var(--accent); color:#0d0f14; }
+    .btn-primary:hover { background:#00ffb3; transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,229,160,0.25); }
+
+    .btn-outline { background:transparent; color:var(--text); border:1px solid var(--border); }
+    .btn-outline:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+
+    .stats {
+      display:flex; gap:2.5rem; flex-wrap:wrap;
+      margin-top:2.5rem; padding-top:2rem;
+      border-top:1px solid var(--border);
+    }
+
+    .stat-num { font-family:'Syne', sans-serif; font-size:1.7rem; font-weight:800; color:var(--accent); }
+    .stat-label { font-size:0.78rem; color:var(--muted); }
+
+    /* ── RIGHT INFO CARDS ── */
+    .hero-right {
+      position:relative; z-index:1;
+      display:flex; flex-direction:column; gap:1rem;
+    }
+
+    .info-card {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:1.2rem 1.4rem;
+      display:flex; align-items:center; gap:1rem;
+      transition:transform 0.2s, border-color 0.2s;
+    }
+
+    .info-card:hover { transform:translateX(4px); border-color:var(--accent); }
+
+    .ic {
+      width:40px; height:40px;
+      border-radius:10px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.1rem; flex-shrink:0;
+    }
+
+    .ic-g { background:rgba(0,229,160,0.1); }
+    .ic-p { background:rgba(123,97,255,0.1); }
+    .ic-o { background:rgba(255,160,50,0.1); }
+    .ic-b { background:rgba(50,160,255,0.1); }
+
+    .ic-label { font-size:0.68rem; color:var(--muted); font-weight:500; }
+    .ic-val   { font-size:0.9rem; font-weight:600; color:var(--text); }
+
+    /* ── SECTIONS ── */
+    section { padding:5.5rem 6vw; position:relative; z-index:1; }
+
+    .stag {
+      font-size:0.72rem; font-weight:500;
+      letter-spacing:2px; text-transform:uppercase;
+      color:var(--accent); margin-bottom:0.5rem;
+    }
+
+    h2 {
+      font-family:'Syne', sans-serif;
+      font-size:clamp(1.8rem, 3vw, 2.6rem);
+      font-weight:800; letter-spacing:-0.5px;
+      margin-bottom:0.7rem;
+    }
+
+    .sub { color:var(--muted); max-width:500px; margin-bottom:2.5rem; font-size:0.93rem; }
+
+    /* ── SKILLS ── */
+    #skills { background:var(--surface); }
+
+    .skills-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+      gap:1.1rem;
+    }
+
+    .skill-card {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:1.4rem;
+      transition:border-color 0.2s, transform 0.2s;
+    }
+
+    .skill-card:hover { border-color:var(--accent); transform:translateY(-3px); }
+
+    .sk-icon { font-size:1.6rem; margin-bottom:0.7rem; }
+    .skill-card h3 { font-family:'Syne', sans-serif; font-size:0.95rem; font-weight:700; margin-bottom:0.3rem; }
+    .skill-card p  { font-size:0.82rem; color:var(--muted); }
+
+    /* ── PROJECTS ── */
+    .proj-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(290px,1fr));
+      gap:1.4rem;
+    }
+
+    .proj-card {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      overflow:hidden;
+      transition:transform 0.2s, border-color 0.2s;
+    }
+
+    .proj-card:hover { transform:translateY(-4px); border-color:var(--accent2); }
+
+    .proj-thumb {
+      height:160px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:2.8rem;
+      background:linear-gradient(135deg, #1a1e2a, #252a38);
+    }
+
+    .proj-body { padding:1.4rem; }
+
+    .proj-tags { display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.6rem; }
+
+    .tag {
+      font-size:0.68rem; font-weight:600;
+      padding:0.2rem 0.6rem;
+      border-radius:20px;
+      background:rgba(123,97,255,0.12);
+      color:var(--accent2);
+    }
+
+    .proj-body h3 { font-family:'Syne', sans-serif; font-size:1rem; font-weight:700; margin-bottom:0.4rem; }
+    .proj-body p  { font-size:0.82rem; color:var(--muted); margin-bottom:1rem; }
+    .proj-link    { font-size:0.85rem; color:var(--accent); text-decoration:none; font-weight:500; }
+    .proj-link:hover { text-decoration:underline; }
+
+    /* ── ABOUT ── */
+    #about { background:var(--surface); }
+
+    .about-wrap {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:3.5rem; align-items:start;
+    }
+
+    .about-text p { color:var(--muted); margin-bottom:1rem; font-size:0.94rem; }
+
+    .facts-box {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:1.8rem;
+    }
+
+    .facts-box h3 {
+      font-family:'Syne', sans-serif;
+      font-size:1.05rem; font-weight:700;
+      margin-bottom:1.2rem;
+    }
+
+    .fact {
+      display:flex; align-items:flex-start; gap:0.8rem;
+      margin-bottom:1rem; font-size:0.87rem;
+    }
+
+    .fact-icon { font-size:1rem; margin-top:2px; }
+    .fact-text { color:var(--muted); }
+    .fact-text strong { color:var(--text); display:block; }
+
+    /* ── CONTACT ── */
+    .contact-center { max-width:680px; margin:0 auto; text-align:center; }
+    .contact-center .sub { margin:0 auto 2rem; }
+
+    .social-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(140px,1fr));
+      gap:1rem; margin-bottom:2.5rem;
+    }
+
+    .social-card {
+      background:var(--card);
+      border:1.5px solid var(--border);
+      border-radius:12px;
+      padding:1.2rem;
+      text-decoration:none; color:var(--text);
+      display:flex; flex-direction:column;
+      align-items:center; gap:0.5rem;
+      transition:all 0.2s;
+    }
+
+    .social-card:hover { border-color:var(--accent); transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,229,160,0.1); }
+
+    .s-icon { font-size:1.4rem; }
+    .s-platform { font-size:0.68rem; font-weight:700; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
+    .s-handle   { font-size:0.83rem; font-weight:600; }
+
+    .email-btn {
+      display:inline-block;
+      background:var(--accent);
+      color:#0d0f14;
+      padding:0.88rem 2.4rem;
+      border-radius:10px;
+      font-weight:600; font-size:0.95rem;
+      text-decoration:none;
+      transition:all 0.2s;
+    }
+
+    .email-btn:hover { background:#00ffb3; transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,229,160,0.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align:center; padding:1.8rem;
+      border-top:1px solid var(--border);
+      color:var(--muted); font-size:0.8rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade { opacity:0; transform:translateY(22px); animation:up 0.65s ease forwards; }
+    .d1{animation-delay:0.1s} .d2{animation-delay:0.25s} .d3{animation-delay:0.4s}
+    .d4{animation-delay:0.55s} .d5{animation-delay:0.7s}
+
+    @keyframes up { to { opacity:1; transform:translateY(0); } }
+
+    @media(max-width:768px){
+      #hero       { grid-template-columns:1fr; padding-top:6rem; }
+      .hero-right { display:none; }
+      .about-wrap { grid-template-columns:1fr; }
+      nav ul      { gap:1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Hadassah.dev</div>
+  <ul>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="glow glow1"></div>
+  <div class="glow glow2"></div>
+
+  <div class="hero-left">
+    <div class="badge fade d1">👋 Available for freelance work · Jos, Nigeria 🇳🇬</div>
+    <h1 class="fade d2">Hi, I'm<br/><span>Magaji<br/>Hadassah</span></h1>
+    <p class="hero-role fade d3">Software Engineer · Web Developer · IT Specialist</p>
+    <p class="hero-desc fade d4">
+      300-level Software Engineering student at Mewar International University,
+      gaining real hands-on experience through SIWES at the ICT Department,
+      University of Jos — building, learning, and growing every day.
+    </p>
+    <div class="btn-row fade d5">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact"  class="btn btn-outline">Contact Me</a>
+    </div>
+    <div class="stats fade d5">
+      <div><div class="stat-num">3+</div><div class="stat-label">Projects Built</div></div>
+      <div><div class="stat-num">300L</div><div class="stat-label">Software Eng.</div></div>
+      <div><div class="stat-num">Cisco</div><div class="stat-label">IT Essentials</div></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="info-card fade d2">
+      <div class="ic ic-g">📍</div>
+      <div><div class="ic-label">Location</div><div class="ic-val">Jos, Plateau State, Nigeria</div></div>
+    </div>
+    <div class="info-card fade d3">
+      <div class="ic ic-p">🎓</div>
+      <div><div class="ic-label">Currently</div><div class="ic-val">300L SWE · SIWES @ UniJos ICT</div></div>
+    </div>
+    <div class="info-card fade d4">
+      <div class="ic ic-o">📞</div>
+      <div><div class="ic-label">Phone / WhatsApp</div><div class="ic-val">07010689792</div></div>
+    </div>
+    <div class="info-card fade d5">
+      <div class="ic ic-b">✉️</div>
+      <div><div class="ic-label">Email</div><div class="ic-val">magajihadassah2021@gmail.com</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="stag">What I can do</p>
+  <h2>My Skills</h2>
+  <p class="sub">Technologies and tools I work with through my studies, training, and personal projects.</p>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="sk-icon">🌐</div><h3>Web Development</h3><p>Building responsive websites from scratch using HTML, CSS, and JavaScript.</p></div>
+    <div class="skill-card"><div class="sk-icon">🔧</div><h3>Hardware & IT Support</h3><p>Computer assembly, maintenance, and troubleshooting hardware and software issues.</p></div>
+    <div class="skill-card"><div class="sk-icon">🌍</div><h3>Networking</h3><p>LAN setup, IP addressing, and Cisco networking via the Cisco Networking Academy.</p></div>
+    <div class="skill-card"><div class="sk-icon">🎨</div><h3>UI Design</h3><p>Designing clean, user-friendly interfaces with good layout and visual flow.</p></div>
+    <div class="skill-card"><div class="sk-icon">📡</div><h3>Cisco IT Essentials</h3><p>Studying and coordinating Cisco CCNA modules through the Networking Academy.</p></div>
+    <div class="skill-card"><div class="sk-icon">🧑‍🏫</div><h3>Teaching & Coordination</h3><p>Helping others learn — coordinating CCNA student cohorts and tech sessions.</p></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="stag">What I've built</p>
+  <h2>My Projects</h2>
+  <p class="sub">A few things I've created so far. I'm always building more!</p>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-thumb">🌐</div>
+      <div class="proj-body">
+        <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        <h3>Personal Portfolio Website</h3>
+        <p>This very website — designed and built from scratch to showcase my journey as a developer.</p>
+        <a href="#" class="proj-link">View Project →</a>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-thumb">📰</div>
+      <div class="proj-body">
+        <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+        <h3>PULSE Newsletter — TARI TECH</h3>
+        <p>A modern tech newsletter landing page with responsive layout and clean design.</p>
+        <a href="#" class="proj-link">View Project →</a>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-thumb">🧠</div>
+      <div class="proj-body">
+        <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">jQuery</span></div>
+        <h3>Brain Quiz App</h3>
+        <p>An interactive quiz app with scoring and dynamic question rendering using jQuery.</p>
+        <a href="#" class="proj-link">View Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="stag">Who I am</p>
+  <h2>About Me</h2>
+  <div class="about-wrap">
+    <div class="about-text">
+      <p>Hey! I'm <strong>Magaji Hadassah Yahaya</strong> — most people just call me Hadas. I'm from Jos, Plateau State, and I'm currently a 300-level Software Engineering student at Mewar International University.</p>
+      <p>Right now I'm on SIWES industrial training at the ICT Department of the University of Jos, where I do everything from fixing computers to building websites to helping students navigate Cisco networking modules.</p>
+      <p>My big goal? To become a truly exceptional software engineer — someone who builds real products, earns independently, teaches others, and makes her family proud. I'm working toward it one step at a time. 💪</p>
+      <div style="margin-top:1.5rem;">
+        <a href="#contact" class="btn btn-primary">Let's Work Together</a>
+      </div>
+    </div>
+
+    <div class="facts-box">
+      <h3>Quick Facts 🌟</h3>
+      <div class="fact">
+        <div class="fact-icon">🏫</div>
+        <div class="fact-text"><strong>Mewar International University</strong>300-Level Software Engineering</div>
+      </div>
+      <div class="fact">
+        <div class="fact-icon">💼</div>
+        <div class="fact-text"><strong>SIWES — ICT Dept, UniJos</strong>Hardware, Networking & Web Dev</div>
+      </div>
+      <div class="fact">
+        <div class="fact-icon">📍</div>
+        <div class="fact-text"><strong>Jos, Plateau State</strong>Nigeria 🇳🇬</div>
+      </div>
+      <div class="fact">
+        <div class="fact-icon">🎯</div>
+        <div class="fact-text"><strong>My Goal</strong>Be exceptional, earn independently, teach others & lift my family</div>
+      </div>
+      <div class="fact">
+        <div class="fact-icon">✝️</div>
+        <div class="fact-text"><strong>Faith-driven</strong>Active in my church community</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-center">
+    <p class="stag">Get in touch</p>
+    <h2>Find Me Online</h2>
+    <p class="sub">I'm just a message away — reach me on any of these platforms!</p>
+
+    <div class="social-grid">
+      <a href="https://tiktok.com/@Hadas" target="_blank" class="social-card">
+        <div class="s-icon">🎵</div>
+        <div class="s-platform">TikTok</div>
+        <div class="s-handle">@Hadas</div>
+      </a>
+      <a href="https://linkedin.com/in/hadassah-magaji" target="_blank" class="social-card">
+        <div class="s-icon">💼</div>
+        <div class="s-platform">LinkedIn</div>
+        <div class="s-handle">Hadassah Magaji</div>
+      </a>
+      <a href="https://facebook.com/MhizHadassah" target="_blank" class="social-card">
+        <div class="s-icon">📘</div>
+        <div class="s-platform">Facebook</div>
+        <div class="s-handle">Mhiz Hadassah</div>
+      </a>
+      <a href="https://wa.me/2347010689792" target="_blank" class="social-card">
+        <div class="s-icon">💬</div>
+        <div class="s-platform">WhatsApp</div>
+        <div class="s-handle">07010689792</div>
+      </a>
+    </div>
+
+    <a href="mailto:magajihadassah2021@gmail.com" class="email-btn">
+      ✉️ &nbsp; magajihadassah2021@gmail.com
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Magaji Hadassah Yahaya · Jos, Plateau State, Nigeria 🇳🇬 · Built with HTML, CSS & JavaScript</p>
+</footer>
+
+</body>
+</html>
